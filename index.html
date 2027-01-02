@@ -101,10 +101,11 @@
           <button class="nav-item" data-page="assessment"><i data-lucide="clipboard-check"></i>Diagnostic Assessment<span class="nav-count">30</span></button>
           <button class="nav-item" data-page="progress"><i data-lucide="chart-no-axes-combined"></i>Performance Insights</button>
         </div>
-        <div class="nav-group"><div class="nav-label">WORKSPACE</div>
-          <button class="nav-item" data-page="library"><i data-lucide="library"></i>Question Repository</button>
-          <button class="nav-item" data-page="results"><i data-lucide="file-check-2"></i>Assessment History</button>
-        </div>
+       <div class="nav-group"><div class="nav-label">WORKSPACE</div>
+  <button class="nav-item" data-page="courses"><i data-lucide="book-open"></i>Course Library</button>
+  <button class="nav-item" data-page="courses"><i data-lucide="book-open"></i>Course Library</button>
+  <button class="nav-item" data-page="results"><i data-lucide="file-check-2"></i>Assessment History</button>
+</div>
         <div class="sidebar-spacer"></div>
         <div class="help-card"><strong>Need a hand?</strong><p>Ask your training instructor for guidance with your accounting practice.</p><button id="supportButton">Contact instructor ↗</button></div>
         <div class="sidebar-bottom">
@@ -327,7 +328,7 @@ async function saveAttempt(attempt){const row={...attempt,id:crypto.randomUUID?c
 function enterApp(){applyTheme();$('#authView').classList.add('hidden');$('#appView').classList.remove('hidden');$('#sideName').textContent=userName();$('#sideRole').textContent=userRole()==='admin'?'Administrator':'Authenticated learner';$('#sideAvatar').textContent=initials(userName());$('#topAvatar').textContent=initials(userName());$('#topName').textContent=userName().split(' ')[0];renderPage('dashboard');renderIcons();}
 
 /* Page rendering */
-function setPageNav(page){$$('.nav-item[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const title={dashboard:'Overview',learning:'Learning Hub',assessment:'Diagnostic Assessment',progress:'Performance Insights',library:'Question Repository',results:'Assessment History',settings:'Preferences & Data'}[page]||'Overview';$('#topTitle').textContent=title;}
+function setPageNav(page){$$('.nav-item[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const title={dashboard:'Overview',learning:'Learning Hub',assessment:'Diagnostic Assessment',progress:'Performance Insights',library:'Question Repository', courses:'Course Library',results:'Assessment History',settings:'Preferences & Data'}[page]||'Overview';$('#topTitle').textContent=title;}
 function renderPage(page){if(state.quiz?.timer)clearInterval(state.quiz.timer);state.activePage=page;state.quiz=null;setPageNav(page);$('#sidebar').classList.remove('open');const views={dashboard:renderDashboard,learning:renderLearning,assessment:renderAssessment,progress:renderProgress,library:renderLibrary,results:renderResults,settings:renderSettings};$('#pageContent').innerHTML=(views[page]||renderDashboard)();renderIcons();if(page==='dashboard')drawDashboardCharts();if(page==='progress')drawProgressCharts();if(page==='results')drawResultsChart();}
 function recentAttempts(limit=5){return [...state.attempts].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,limit);}
 function averageScore(){const tests=state.attempts.filter(a=>a.assessment_type!=='Practice');return tests.length?Math.round(tests.reduce((s,a)=>s+(a.score||0),0)/tests.length):0;}
